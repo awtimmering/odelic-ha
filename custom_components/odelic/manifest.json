@@ -16,5 +16,5 @@
     "dbus-fast>=2.20.0",
     "pycryptodome>=3.19.0"
   ],
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
