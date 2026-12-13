@@ -42,6 +42,7 @@ def _install_fake_homeassistant(monkeypatch: pytest.MonkeyPatch) -> None:
     ha_exc = types.ModuleType("homeassistant.exceptions")
     ha_ce = types.ModuleType("homeassistant.config_entries")
     ha_helpers = types.ModuleType("homeassistant.helpers")
+    ha_cv = types.ModuleType("homeassistant.helpers.config_validation")
     ha_dr = types.ModuleType("homeassistant.helpers.device_registry")
     ha_ep = types.ModuleType("homeassistant.helpers.entity_platform")
     ha_uc = types.ModuleType("homeassistant.helpers.update_coordinator")
@@ -105,6 +106,8 @@ def _install_fake_homeassistant(monkeypatch: pytest.MonkeyPatch) -> None:
     ha_ce.ConfigFlow = ConfigFlow  # type: ignore[attr-defined]
     ha_ce.ConfigFlowResult = dict  # type: ignore[attr-defined]
     ha_ce.OptionsFlow = OptionsFlow  # type: ignore[attr-defined]
+
+    ha_cv.config_entry_only_config_schema = lambda domain: {"domain": domain}  # type: ignore[attr-defined]
 
     class DeviceInfo(dict):
         pass
@@ -190,6 +193,7 @@ def _install_fake_homeassistant(monkeypatch: pytest.MonkeyPatch) -> None:
     ha.config_entries = ha_ce  # type: ignore[attr-defined]
     ha.helpers = ha_helpers  # type: ignore[attr-defined]
     ha.components = ha_comp  # type: ignore[attr-defined]
+    ha_helpers.config_validation = ha_cv  # type: ignore[attr-defined]
     ha_helpers.device_registry = ha_dr  # type: ignore[attr-defined]
     ha_helpers.entity_platform = ha_ep  # type: ignore[attr-defined]
     ha_helpers.update_coordinator = ha_uc  # type: ignore[attr-defined]
@@ -204,6 +208,7 @@ def _install_fake_homeassistant(monkeypatch: pytest.MonkeyPatch) -> None:
         "homeassistant.exceptions": ha_exc,
         "homeassistant.config_entries": ha_ce,
         "homeassistant.helpers": ha_helpers,
+        "homeassistant.helpers.config_validation": ha_cv,
         "homeassistant.helpers.device_registry": ha_dr,
         "homeassistant.helpers.entity_platform": ha_ep,
         "homeassistant.helpers.update_coordinator": ha_uc,
