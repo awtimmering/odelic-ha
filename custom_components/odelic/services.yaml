@@ -1,0 +1,65 @@
+assign_group:
+  name: Assign light to group
+  description: Assign an Odelic light (by MAC address or virtual address) to a group ID (0-254, or 255 to ungroup).
+  fields:
+    light:
+      name: Light
+      description: Light MAC address (e.g. AA:BB:CC:DD:EE:FF) or virtual address hex.
+      required: true
+      selector:
+        text:
+    group_id:
+      name: Group ID
+      description: Target Odelic group ID (0-254, or 255 to ungroup).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    verify:
+      name: Verify
+      description: Read back the stored group ID from the light to confirm assignment.
+      default: true
+      selector:
+        boolean:
+
+save_scene:
+  name: Save scene
+  description: Save the current light state into an Odelic built-in scene slot.
+  fields:
+    scene_id:
+      name: Scene ID
+      description: Scene slot number (0-255).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    light:
+      name: Light (optional)
+      description: Optional target light MAC or virtual address (omit for all lights).
+      required: false
+      selector:
+        text:
+
+recall_scene:
+  name: Recall scene
+  description: Recall a previously saved Odelic built-in scene slot.
+  fields:
+    scene_id:
+      name: Scene ID
+      description: Scene slot number (0-255).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    light:
+      name: Light (optional)
+      description: Optional target light MAC or virtual address (omit for all lights).
+      required: false
+      selector:
+        text:

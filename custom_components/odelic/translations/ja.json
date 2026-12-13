@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Odelic BLE Mesh に接続",
+        "description": "Odelic メッシュの Home ID と4文字のパスワードを入力してください。スマートフォンアプリのメニュー画面に表示される8文字の ID は、前半が Home ID、末尾4文字がパスワードです。",
+        "data": {
+          "home_id": "Home ID",
+          "password": "パスワード（4文字）",
+          "adapter": "Bluetooth アダプター（例: hci0）",
+          "transport": "BLE 通信モード",
+          "central_address": "接続先 MAC アドレス（セントラルモードのみ）",
+          "poll_interval": "ステータス取得間隔（秒）"
+        }
+      }
+    },
+    "error": {
+      "invalid_home_id": "Home ID は 0〜999999 の整数で入力してください。",
+      "invalid_password": "パスワードは半角 ASCII 4文字で入力してください（例: 5678）。",
+      "central_address_required": "セントラルモードでは接続先 MAC アドレスの入力が必要です。"
+    },
+    "abort": {
+      "already_configured": "この Home ID はすでに設定されています。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Odelic BLE Mesh オプション",
+        "data": {
+          "adapter": "Bluetooth アダプター（例: hci0）",
+          "poll_interval": "ステータス取得間隔（秒）",
+          "create_groups": "グループごとの Light エンティティを作成する",
+          "create_individual_lights": "個別照明ごとの Light エンティティを作成する"
+        }
+      }
+    }
+  }
+}

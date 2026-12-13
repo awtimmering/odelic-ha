@@ -1,0 +1,20 @@
+{
+  "domain": "odelic",
+  "name": "Odelic BLE Mesh",
+  "categories": [
+    "lighting.lighting_systems"
+  ],
+  "codeowners": [
+    "@awtimmering"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/awtimmering/odelic-ha",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/awtimmering/odelic-ha/issues",
+  "requirements": [
+    "dbus-fast>=2.20.0",
+    "pycryptodome>=3.19.0"
+  ],
+  "version": "0.1.0"
+}

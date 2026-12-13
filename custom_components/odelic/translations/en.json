@@ -1,0 +1,39 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Odelic BLE Mesh",
+        "description": "Enter your Odelic mesh Home ID and 4-character password. In the Odelic CONNECTED LIGHTING app menu, your 8-character ID consists of the 4-digit Home ID followed by the 4-character password.",
+        "data": {
+          "home_id": "Home ID",
+          "password": "Password (4 characters)",
+          "adapter": "Bluetooth adapter (e.g. hci0)",
+          "transport": "BLE transport",
+          "central_address": "Central target MAC (Central mode only)",
+          "poll_interval": "Status poll interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_home_id": "Home ID must be an integer between 0 and 999999.",
+      "invalid_password": "Password must be exactly 4 ASCII characters (e.g. 5678).",
+      "central_address_required": "Enter a target MAC address when using Central mode."
+    },
+    "abort": {
+      "already_configured": "This Odelic mesh Home ID is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Odelic BLE Mesh Options",
+        "data": {
+          "adapter": "Bluetooth adapter (e.g. hci0)",
+          "poll_interval": "Status poll interval (seconds)",
+          "create_groups": "Create Light entities for Odelic groups",
+          "create_individual_lights": "Create Light entities for individual fixtures"
+        }
+      }
+    }
+  }
+}

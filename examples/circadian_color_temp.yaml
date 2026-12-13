@@ -1,0 +1,47 @@
+# Circadian Color Temperature (Warm Evening / Neutral Day)
+#
+# Automatically shifts Odelic light groups between warm white (2700K) in the
+# evening and neutral daylight (3840K) during the day.
+#
+# Triggers both on a schedule (for groups already on) AND whenever a group
+# turns on (for example, from a physical wall switch or handheld remote).
+# Because the Odelic group light entity preserves the current brightness when
+# only `color_temp_kelvin` is passed, manual dimming is kept intact.
+#
+# Replace `light.group_1` / `light.group_2` with your own Odelic group entities.
+
+alias: Odelic Circadian Color Temp (2700K Evening / 3840K Day)
+description: Adjust Odelic light group color temperature by time of day
+mode: parallel
+triggers:
+  - trigger: state
+    id: light_on
+    entity_id:
+      - light.group_1
+      - light.group_2
+    to: "on"
+  - trigger: time
+    id: schedule
+    at: "07:00:00"
+  - trigger: time
+    id: schedule
+    at: "19:00:00"
+conditions: []
+actions:
+  - variables:
+      kelvin: "{{ 3840 if 7 <= now().hour < 19 else 2700 }}"
+      targets: >
+        {% if trigger.id == 'light_on' %}
+          {{ [trigger.entity_id] }}
+        {% else %}
+          {{ ['light.group_1', 'light.group_2'] | select('is_state', 'on') | list }}
+        {% endif %}
+  - if:
+      - condition: template
+        value_template: "{{ targets | length > 0 }}"
+    then:
+      - action: light.turn_on
+        target:
+          entity_id: "{{ targets }}"
+        data:
+          color_temp_kelvin: "{{ kelvin }}"

@@ -1,0 +1,44 @@
+# Presence-Based Scene Recall & Away Shutoff
+#
+# Two example automations:
+# 1. Recalls a saved Odelic hardware scene when someone arrives home after dark.
+# 2. Turns off all Odelic groups when everyone leaves.
+#
+# Replace `light.group_1` / `light.group_2` with your own Odelic group entities.
+
+- alias: Odelic Welcome Scene After Dark
+  description: Recall Odelic built-in scene 1 on arrival between sunset and sunrise
+  mode: single
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      above: 0
+  conditions:
+    - condition: or
+      conditions:
+        - condition: sun
+          after: sunset
+          after_offset: "-00:30:00"
+        - condition: sun
+          before: sunrise
+  actions:
+    - action: odelic.recall_scene
+      data:
+        scene_id: 1
+
+- alias: Odelic Turn Off Lights When Away
+  description: Turn off all Odelic light groups when the house is empty
+  mode: single
+  triggers:
+    - trigger: numeric_state
+      entity_id: zone.home
+      below: 1
+      for:
+        minutes: 5
+  conditions: []
+  actions:
+    - action: light.turn_off
+      target:
+        entity_id:
+          - light.group_1
+          - light.group_2
